@@ -1,0 +1,38 @@
+==================================================================
+ STATIC TIMING ANALYSIS REPORT  --  module: accum8
+==================================================================
+ Clock period (SDC)      : 0.6000 ns
+ Clock uncertainty       : 0.0200 ns
+ Effective period        : 0.5800 ns
+ Input delay (din)       : 0.0500 ns
+ Output delay (acc)      : 0.0500 ns
+------------------------------------------------------------------
+ Total endpoints checked : 16
+ Violating endpoints     : 3
+ Worst Negative Slack    : -0.2400 ns  (VIOLATED)
+ Total Negative Slack    : -0.4500 ns
+==================================================================
+
+--- All endpoints, sorted worst slack first ---
+Endpoint          Net          Arrival(ns)  Required(ns)   Slack(ns)  Status
+u_dff7            sum[7]            0.8000        0.5600     -0.2400  VIOLATED
+u_dff6            sum[6]            0.7100        0.5600     -0.1500  VIOLATED
+u_dff5            sum[5]            0.6200        0.5600     -0.0600  VIOLATED
+u_dff4            sum[4]            0.5300        0.5600      0.0300  MET
+u_dff3            sum[3]            0.4400        0.5600      0.1200  MET
+u_dff2            sum[2]            0.3500        0.5600      0.2100  MET
+u_dff1            sum[1]            0.2600        0.5600      0.3000  MET
+u_dff0            sum[0]            0.1700        0.5600      0.3900  MET
+acc[0]            acc_q[0]          0.0350        0.5300      0.4950  MET
+acc[1]            acc_q[1]          0.0350        0.5300      0.4950  MET
+acc[2]            acc_q[2]          0.0350        0.5300      0.4950  MET
+acc[3]            acc_q[3]          0.0350        0.5300      0.4950  MET
+acc[4]            acc_q[4]          0.0350        0.5300      0.4950  MET
+acc[5]            acc_q[5]          0.0350        0.5300      0.4950  MET
+acc[6]            acc_q[6]          0.0350        0.5300      0.4950  MET
+acc[7]            acc_q[7]          0.0350        0.5300      0.4950  MET
+
+--- Worst path detail: endpoint u_dff7 (net sum[7]) ---
+  Launch: register clk-to-Q, then ripple-carry chain, arrives at 0.8000 ns
+  Required time (period - setup/output margin): 0.5600 ns
+  Slack = required - arrival = -0.2400 ns --> SETUP VIOLATION
