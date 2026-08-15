@@ -1,0 +1,43 @@
+==================================================================
+ STATIC TIMING ANALYSIS REPORT  --  module: accum8
+==================================================================
+ Clock period (SDC)      : 0.6000 ns
+ Clock uncertainty       : 0.0200 ns
+ Effective period        : 0.5800 ns
+ Input delay (din)       : 0.0500 ns
+ Output delay (acc)      : 0.0500 ns
+------------------------------------------------------------------
+ Total endpoints checked : 21
+ Violating endpoints     : 0
+ Worst Negative Slack    : 0.0900 ns  (MET)
+ Total Negative Slack    : 0.0000 ns
+==================================================================
+
+--- All endpoints, sorted worst slack first ---
+Endpoint          Net          Arrival(ns)  Required(ns)   Slack(ns)  Status
+u_carry_pipe      carryL[4]         0.4700        0.5600      0.0900  MET
+u_dffL3           sumL[3]           0.4400        0.5600      0.1200  MET
+u_dffH3           sumH[3]           0.4250        0.5600      0.1350  MET
+u_dffL2           sumL[2]           0.3500        0.5600      0.2100  MET
+u_dffH2           sumH[2]           0.3350        0.5600      0.2250  MET
+u_dffL1           sumL[1]           0.2600        0.5600      0.3000  MET
+u_dffH1           sumH[1]           0.2450        0.5600      0.3150  MET
+u_dffL0           sumL[0]           0.1700        0.5600      0.3900  MET
+u_dffH0           sumH[0]           0.1550        0.5600      0.4050  MET
+acc[0]            acc_q_low[0]      0.0350        0.5300      0.4950  MET
+acc[1]            acc_q_low[1]      0.0350        0.5300      0.4950  MET
+acc[2]            acc_q_low[2]      0.0350        0.5300      0.4950  MET
+acc[3]            acc_q_low[3]      0.0350        0.5300      0.4950  MET
+acc[4]            acc_q_high[0]      0.0350        0.5300      0.4950  MET
+acc[5]            acc_q_high[1]      0.0350        0.5300      0.4950  MET
+acc[6]            acc_q_high[2]      0.0350        0.5300      0.4950  MET
+acc[7]            acc_q_high[3]      0.0350        0.5300      0.4950  MET
+u_dffph0          din[4]            0.0500        0.5600      0.5100  MET
+u_dffph1          din[5]            0.0500        0.5600      0.5100  MET
+u_dffph2          din[6]            0.0500        0.5600      0.5100  MET
+u_dffph3          din[7]            0.0500        0.5600      0.5100  MET
+
+--- Worst path detail: endpoint u_carry_pipe (net carryL[4]) ---
+  Launch: register clk-to-Q, then ripple-carry chain, arrives at 0.4700 ns
+  Required time (period - setup/output margin): 0.5600 ns
+  Slack = required - arrival = 0.0900 ns --> OK
